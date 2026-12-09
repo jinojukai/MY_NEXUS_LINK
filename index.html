@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070a14">
-<title>NEXUS | Download Gateway</title>
+<title>LINK IS READY | Download Gateway</title>
 <style>
 :root{color-scheme:dark;--cyan:#48eaff;--violet:#9a76ff;--muted:#9eabc3}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f7ff;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,#0b557055,transparent 38%),radial-gradient(ellipse at 85% 25%,#6639a855,transparent 35%),linear-gradient(145deg,#070a14,#0c1224 55%,#080914);overflow-x:hidden}
@@ -18,6 +18,10 @@ main{position:relative;z-index:1;min-height:calc(100vh - 140px);display:grid;pla
 .kicker{font-size:10px;letter-spacing:4px;color:var(--cyan);font-weight:800}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:9px;box-shadow:0 0 12px var(--cyan)}
 h1{font-size:clamp(32px,7vw,52px);letter-spacing:-2px;line-height:1.05;margin:19px 0 12px}h1 span{background:linear-gradient(90deg,var(--cyan),#b69aff);background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 27px}
+.ad-slot{margin:22px 0;padding:18px;border:1px dashed #48eaff55;border-radius:14px;background:#48eaff08;text-align:center}
+.ad-label{font-size:9px;letter-spacing:2px;color:#91a0b8;font-weight:800}
+.ad-placeholder{min-height:90px;display:grid;place-items:center;margin:12px 0;border-radius:9px;background:repeating-linear-gradient(135deg,#ffffff08,#ffffff08 10px,#ffffff03 10px,#ffffff03 20px);color:#8fa2bf;font-size:11px;letter-spacing:1px}
+.ad-note{font-size:10px;line-height:1.6;color:#8998b2;margin:0}
 .game{padding:19px;border:1px solid #ffffff18;border-radius:15px;background:#ffffff08;margin:24px 0}.game-label{font-size:9px;color:#8796b1;letter-spacing:2px}.game h2{font-size:21px;margin:9px 0}.game p{color:#aab6cb;font-size:12px;line-height:1.7;margin:0;white-space:pre-wrap}
 .notice{font-size:11px;line-height:1.7;color:#aab6cb;padding:13px 15px;border-left:2px solid var(--violet);background:#9a76ff0d;border-radius:0 9px 9px 0}
 button{width:100%;margin-top:22px;border:0;border-radius:11px;padding:17px 20px;background:linear-gradient(100deg,#36dff5,#9272ff);color:#07101c;font-size:12px;font-weight:950;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 28px #5c8cff35;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait;transform:none}
@@ -28,11 +32,16 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:#687894;
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
-<nav><a class="logo" href="https://jinojukai.github.io/Linkhack/">NEXUS</a><a class="back" href="https://jinojukai.github.io/Linkhack/">← QUAY LẠI GAMEHUB</a></nav>
+<nav><a class="logo" href="https://jinojukai.github.io/Linkhack/">LINK IS READY</a><a class="back" href="https://jinojukai.github.io/Linkhack/">← QUAY LẠI GAMEHUB</a></nav>
 <main><section class="panel">
-<div class="kicker"><span class="pulse"></span>NEXUS SECURE DOWNLOAD PORTAL</div>
-<h1>READY TO <span>DOWNLOAD?</span></h1>
-<p class="sub">Bạn đang chuyển đến liên kết tải game được đăng trên NEXUS GameHub. Vui lòng kiểm tra thông tin bên dưới trước khi tiếp tục.</p>
+<div class="kicker"><span class="pulse"></span>LINK IS READY · DOWNLOAD PORTAL</div>
+<h1>YOUR LINK IS <span>READY</span></h1>
+<p class="sub">Liên kết tải game đã được chuẩn bị. Chờ bộ đếm kết thúc rồi nhấn tiếp tục để mở trang tải.</p>
+<div class="ad-slot" aria-label="Khu vực quảng cáo">
+  <div class="ad-label">QUẢNG CÁO · ADVERTISEMENT</div>
+  <div class="ad-placeholder">KHU VỰC HIỂN THỊ QUẢNG CÁO</div>
+  <p class="ad-note">Đây là vị trí để chủ trang tự thêm nội dung quảng cáo. Không cần nhấp quảng cáo để tiếp tục.</p>
+</div>
 <div class="game"><div class="game-label">SELECTED GAME</div><h2 id="gameName">Đang tải thông tin game...</h2><p id="gameDescription">Vui lòng chờ trong giây lát.</p></div>
 <div class="notice">NEXUS chỉ chuyển tiếp đến liên kết do người đăng game cung cấp. Hãy chỉ tải tệp từ nguồn bạn tin tưởng. Không cần nhấp quảng cáo để tiếp tục.</div>
 <button id="continue" disabled>ĐANG KIỂM TRA LIÊN KẾT...</button>
@@ -61,8 +70,16 @@ async function init(){
   if(!destination)throw new Error('Game chưa có liên kết tải hợp lệ.');
   nameEl.textContent=data.name||'Game NEXUS';
   descEl.textContent=data.description||'Không có mô tả cho game này.';
-  button.disabled=false;button.textContent='TIẾP TỤC ĐẾN TRANG TẢI  →';
-  statusEl.textContent='Đã tìm thấy liên kết tải hợp lệ.';statusEl.className='ok';
+  button.disabled=true;
+  let seconds=5;
+  button.textContent='VUI LÒNG CHỜ '+seconds+' GIÂY';
+  statusEl.textContent='Liên kết hợp lệ. Bạn có thể tiếp tục sau '+seconds+' giây.';
+  statusEl.className='ok';
+  const countdown=setInterval(()=>{
+   seconds--;
+   if(seconds>0){button.textContent='VUI LÒNG CHỜ '+seconds+' GIÂY';statusEl.textContent='Bạn có thể tiếp tục sau '+seconds+' giây.';}
+   else{clearInterval(countdown);button.disabled=false;button.textContent='TIẾP TỤC ĐẾN TRANG TẢI  →';statusEl.textContent='Đã sẵn sàng! Nhấn nút để đến trang tải game.';}
+  },1000);
  }catch(err){
   console.error(err);nameEl.textContent='Không thể mở liên kết';
   descEl.textContent=err.message||'Có lỗi khi tải thông tin game.';
