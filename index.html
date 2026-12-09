@@ -1,1 +1,77 @@
-
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a14">
+<title>NEXUS | Download Gateway</title>
+<style>
+:root{color-scheme:dark;--cyan:#48eaff;--violet:#9a76ff;--muted:#9eabc3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f7ff;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,#0b557055,transparent 38%),radial-gradient(ellipse at 85% 25%,#6639a855,transparent 35%),linear-gradient(145deg,#070a14,#0c1224 55%,#080914);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#47dfff16 1px,transparent 1px),linear-gradient(90deg,#47dfff16 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(130px);opacity:.18;pointer-events:none;animation:float 9s ease-in-out infinite alternate}.g1{background:#00dfff;top:-180px;left:-120px}.g2{background:#8955ff;right:-170px;bottom:-160px;animation-delay:-4s}
+@keyframes float{to{transform:translate(70px,55px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);border-bottom:1px solid #ffffff14;background:#070a14a8;backdrop-filter:blur(16px);position:relative;z-index:2}
+.logo{font-weight:950;letter-spacing:5px;font-size:23px;color:var(--cyan);text-shadow:0 0 22px #48eaff88}.back{color:#c8d2e5;text-decoration:none;font-size:12px;border:1px solid #ffffff22;padding:10px 14px;border-radius:9px}.back:hover{border-color:var(--cyan);color:var(--cyan)}
+main{position:relative;z-index:1;min-height:calc(100vh - 140px);display:grid;place-items:center;padding:55px 18px}
+.panel{width:min(100%,650px);padding:clamp(25px,5vw,48px);border:1px solid #9beeff35;border-radius:24px;background:linear-gradient(145deg,#131e34eF,#0d1426f2);box-shadow:0 25px 90px #0008,0 0 45px #32dfff12;backdrop-filter:blur(18px);animation:rise .7s ease both}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--cyan);font-weight:800}.pulse{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:9px;box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(32px,7vw,52px);letter-spacing:-2px;line-height:1.05;margin:19px 0 12px}h1 span{background:linear-gradient(90deg,var(--cyan),#b69aff);background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 27px}
+.game{padding:19px;border:1px solid #ffffff18;border-radius:15px;background:#ffffff08;margin:24px 0}.game-label{font-size:9px;color:#8796b1;letter-spacing:2px}.game h2{font-size:21px;margin:9px 0}.game p{color:#aab6cb;font-size:12px;line-height:1.7;margin:0;white-space:pre-wrap}
+.notice{font-size:11px;line-height:1.7;color:#aab6cb;padding:13px 15px;border-left:2px solid var(--violet);background:#9a76ff0d;border-radius:0 9px 9px 0}
+button{width:100%;margin-top:22px;border:0;border-radius:11px;padding:17px 20px;background:linear-gradient(100deg,#36dff5,#9272ff);color:#07101c;font-size:12px;font-weight:950;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 28px #5c8cff35;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait;transform:none}
+#status{margin-top:17px;min-height:22px;text-align:center;font-size:12px;color:#ffc6a4}#status.ok{color:#8fffd0}
+footer{position:relative;z-index:1;text-align:center;padding:20px;color:#687894;font-size:10px;letter-spacing:2px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<nav><a class="logo" href="https://jinojukai.github.io/Linkhack/">NEXUS</a><a class="back" href="https://jinojukai.github.io/Linkhack/">← QUAY LẠI GAMEHUB</a></nav>
+<main><section class="panel">
+<div class="kicker"><span class="pulse"></span>NEXUS SECURE DOWNLOAD PORTAL</div>
+<h1>READY TO <span>DOWNLOAD?</span></h1>
+<p class="sub">Bạn đang chuyển đến liên kết tải game được đăng trên NEXUS GameHub. Vui lòng kiểm tra thông tin bên dưới trước khi tiếp tục.</p>
+<div class="game"><div class="game-label">SELECTED GAME</div><h2 id="gameName">Đang tải thông tin game...</h2><p id="gameDescription">Vui lòng chờ trong giây lát.</p></div>
+<div class="notice">NEXUS chỉ chuyển tiếp đến liên kết do người đăng game cung cấp. Hãy chỉ tải tệp từ nguồn bạn tin tưởng. Không cần nhấp quảng cáo để tiếp tục.</div>
+<button id="continue" disabled>ĐANG KIỂM TRA LIÊN KẾT...</button>
+<div id="status" role="status" aria-live="polite"></div>
+</section></main>
+<footer>NEXUS GAMING HUB · DOWNLOAD GATEWAY</footer>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://axuzfjlrourdbccjdtge.supabase.co';
+const SUPABASE_KEY='sb_publishable_JvWrPmZTRtlNTVynAYK6aw_VlLrEfjv';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const nameEl=document.getElementById('gameName');
+const descEl=document.getElementById('gameDescription');
+const button=document.getElementById('continue');
+const statusEl=document.getElementById('status');
+let destination='';
+const gameId=new URLSearchParams(location.search).get('game');
+function safeHttpUrl(value){try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch{return ''}}
+async function init(){
+ if(!gameId||!/^\d+$/.test(gameId)){nameEl.textContent='Không tìm thấy game';descEl.textContent='Thiếu hoặc sai mã game. Hãy quay lại GameHub và chọn game từ nút TẢI GAME.';button.textContent='QUAY LẠI GAMEHUB';button.disabled=false;button.onclick=()=>location.href='https://jinojukai.github.io/Linkhack/';return}
+ try{
+  const {data,error}=await supabase.from('games').select('id,name,description,download_url,is_active').eq('id',gameId).eq('is_active',true).maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error('Game không tồn tại hoặc hiện không hoạt động.');
+  destination=safeHttpUrl(data.download_url);
+  if(!destination)throw new Error('Game chưa có liên kết tải hợp lệ.');
+  nameEl.textContent=data.name||'Game NEXUS';
+  descEl.textContent=data.description||'Không có mô tả cho game này.';
+  button.disabled=false;button.textContent='TIẾP TỤC ĐẾN TRANG TẢI  →';
+  statusEl.textContent='Đã tìm thấy liên kết tải hợp lệ.';statusEl.className='ok';
+ }catch(err){
+  console.error(err);nameEl.textContent='Không thể mở liên kết';
+  descEl.textContent=err.message||'Có lỗi khi tải thông tin game.';
+  button.textContent='QUAY LẠI GAMEHUB';button.disabled=false;
+  button.onclick=()=>location.href='https://jinojukai.github.io/Linkhack/';
+ }
+}
+button.addEventListener('click',()=>{if(destination)location.href=destination});
+init();
+</script>
+</body>
+</html>
