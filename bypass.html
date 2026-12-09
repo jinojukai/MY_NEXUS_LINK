@@ -44,7 +44,7 @@ footer{text-align:center;padding:18px;color:#687894;font-size:10px;letter-spacin
 const params=new URLSearchParams(location.search),id=params.get("game");
 const start=document.getElementById("start"),count=document.getElementById("count"),status=document.getElementById("status");
 const readyUrl="https://jinojukai.github.io/MY_NEXUS_LINK/?game="+encodeURIComponent(id||"");
-if(!id||!/^\\d+$/.test(id)){start.textContent="QUAY LẠI GAMEHUB";count.textContent="!";status.textContent="Thiếu mã game hợp lệ.";start.onclick=()=>location.href="https://jinojukai.github.io/Linkhack/";}
+if(!id||!/^\d+$/.test(id)){start.textContent="QUAY LẠI GAMEHUB";count.textContent="!";status.textContent="Thiếu mã game hợp lệ.";start.onclick=()=>location.href="https://jinojukai.github.io/Linkhack/";}
 else{
  let running=false,seconds=8;
  start.addEventListener("click",()=>{
@@ -52,10 +52,10 @@ else{
   status.textContent="Đang hoàn tất bước xác nhận. Vui lòng đợi.";
   const timer=setInterval(()=>{
    seconds--;count.textContent=seconds>0?seconds+"s":"✓";
-   if(seconds<=0){clearInterval(timer);start.disabled=false;start.textContent="HOÀN TẤT VƯỢT LINK";status.textContent="Đã hoàn tất! Nhấn nút để chuyển sang LINK IS READY.";}
+   if(seconds<=0){clearInterval(timer);count.textContent="✓";start.textContent="ĐÃ VƯỢT LINK";status.textContent="Hoàn tất! Đang chuyển sang LINK IS READY...";setTimeout(()=>location.href=readyUrl,900);}
   },1000);
  });
- start.addEventListener("click",()=>{if(running&&seconds<=0)location.href=readyUrl;});
+
 }
 </script>
 </body></html>
