@@ -21,4 +21,4 @@ The current countdown is a user-experience step, not a security boundary or proo
 - Keep secrets out of HTML and public repositories.
 
 ## Current status
-The existing HTML pages are preserved. The Link Bot files are a foundation only: no bot runtime, API server, database schema, short-link resolver, or production deployment has been configured.
+The existing HTML pages are preserved. The Link Bot files are a foundation only: no bot runtime, API server, database schema, short-link resolver, or production deployment has been configured. Link services have no permission to verify ad rewards, modify wallet balances, create withdrawal requests, or access bank/payment credentials. Any shared access must go through authenticated, narrowly scoped API_SYSTEM contracts.
