@@ -31,7 +31,7 @@ footer{text-align:center;padding:18px;color:#687894;font-size:10px;letter-spacin
 <main><section class="panel">
 <div class="kicker">● LINK VERIFICATION · STEP 1</div>
 <h1>VƯỢT LINK <span style="color:var(--cyan)">NEXUS</span></h1>
-<p>Hoàn tất bước chờ bên dưới để tiếp tục đến trang LINK IS READY.</p>
+<p>Đây là bước chờ điều hướng, không phải xác minh bảo mật hoặc chứng minh liên kết an toàn. Hãy kiểm tra nguồn tải ở bước tiếp theo.</p>
 <section class="ad" aria-label="Khu vực quảng cáo">
 <div class="ad-label">ADVERTISEMENT · QUẢNG CÁO</div>
 <div class="ad-content"><div><strong>NEXUS PARTNER</strong><span>Khu vực dành cho nội dung quảng cáo của chủ trang</span></div></div>
@@ -52,7 +52,7 @@ else{
   status.textContent="Đang hoàn tất bước xác nhận. Vui lòng đợi.";
   const timer=setInterval(()=>{
    seconds--;count.textContent=seconds>0?seconds+"s":"✓";
-   if(seconds<=0){clearInterval(timer);count.textContent="✓";start.textContent="ĐÃ VƯỢT LINK";status.textContent="Hoàn tất! Đang chuyển sang LINK IS READY...";setTimeout(()=>location.href=readyUrl,900);}
+   if(seconds<=0){clearInterval(timer);count.textContent="✓";start.textContent="ĐÃ VƯỢT LINK";status.textContent="Đã hết thời gian chờ. Đang mở trang kiểm tra thông tin game...";setTimeout(()=>location.href=readyUrl,900);}
   },1000);
  });
 
