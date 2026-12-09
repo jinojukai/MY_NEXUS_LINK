@@ -43,7 +43,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:#687894;
   <p class="ad-note">Đây là vị trí để chủ trang tự thêm nội dung quảng cáo. Không cần nhấp quảng cáo để tiếp tục.</p>
 </div>
 <div class="game"><div class="game-label">SELECTED GAME</div><h2 id="gameName">Đang tải thông tin game...</h2><p id="gameDescription">Vui lòng chờ trong giây lát.</p></div>
-<div class="notice">NEXUS chỉ chuyển tiếp đến liên kết do người đăng game cung cấp. Hãy chỉ tải tệp từ nguồn bạn tin tưởng. Không cần nhấp quảng cáo để tiếp tục.</div>
+<div class="notice">NEXUS chỉ chuyển tiếp đến liên kết do người đăng game cung cấp. Hãy kiểm tra tên miền đích bên dưới trước khi tiếp tục. Bộ đếm và kiểm tra URL phía trình duyệt không thay thế việc xác minh an toàn phía máy chủ.</div><p class="game-label" style="margin-top:14px">TÊN MIỀN TẢI DỰ KIẾN</p><p id="destinationHost" style="overflow-wrap:anywhere;color:#48eaff;font-weight:700">Đang kiểm tra...</p>
 <button id="continue" disabled>ĐANG KIỂM TRA LIÊN KẾT...</button>
 <div id="status" role="status" aria-live="polite"></div>
 </section></main>
@@ -67,7 +67,7 @@ async function init(){
   if(error)throw error;
   if(!data)throw new Error('Game không tồn tại hoặc hiện không hoạt động.');
   destination=safeHttpUrl(data.download_url);
-  if(!destination)throw new Error('Game chưa có liên kết tải hợp lệ.');
+  if(!destination)throw new Error('Game chưa có liên kết tải hợp lệ.');\n  document.getElementById('destinationHost').textContent=new URL(destination).hostname;
   nameEl.textContent=data.name||'Game NEXUS';
   descEl.textContent=data.description||'Không có mô tả cho game này.';
   button.disabled=true;
